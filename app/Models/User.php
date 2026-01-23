@@ -17,10 +17,12 @@ class User extends Authenticatable
      *
      * @var list<string>
      */
+
+     protected $table = 'Usuario';
     protected $fillable = [
-        'name',
-        'email',
+        'nombre_usuario',
         'password',
+        'rol',
     ];
 
     /**
@@ -41,8 +43,12 @@ class User extends Authenticatable
     protected function casts(): array
     {
         return [
-            'email_verified_at' => 'datetime',
             'password' => 'hashed',
         ];
+    }
+
+    public function username()
+    {
+        return 'nombre_usuario';
     }
 }

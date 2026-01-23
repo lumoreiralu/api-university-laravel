@@ -29,26 +29,33 @@ class CourseController extends Controller
             'id_carrera' => 'required|exists:Carrera,id_carrera',
         ]);
 
-        CourseModel::create([
-            'nombre_materia' => $request->nombre_materia,
-            'nombre_profesor' => $request->nombre_profesor,
-            'id_carrera' => $request->id_carrera,
-        ]);
+        $course = CourseModel::create($request->all());
 
-        return response()->json("Curso creado", 200);
+        return response()->json($course, 201);
     }
 
     public function deleteCourse($id) {
-        CourseModel::destroy($id);
-        return response()->json('Course deleted successfully', 200);
+        $course = CourseModel::find($id);
+        if(!$course){
+            return response()->json(['message' => 'Curso no encontrado'], 404);
+        }
+        $course->delete();
+        return response()->json(['message' => 'Course deleted successfully' ], 200);
     }
 
 
     public function updateCourse(Request $request, $id) {
-        $course = CourseModel::findOrFail($id);
-
+        $course = CourseModel::find($id);
+        if(!$course){
+            return response()->json(['message' => 'Curso no encontrado'], 404);
+        }
+        $request->validate([
+            'nombre_materia' => 'string|max:255',
+            'nombre_profesor' => 'string|max:255',
+            'id_carrera' => 'exists:Carrera,id_carrera',
+        ]);
         $course->update($request->all());
 
-        return response()->json('Course updated successfully', 200);
+        return response()->json(['message' => 'Curso actualizado con exito', 'data' => $course], 200);
     }
 }
