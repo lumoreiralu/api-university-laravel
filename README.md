@@ -50,3 +50,7 @@ php artisan migrate
 
 Start the server:
 php artisan serve
+
+e.g GET /api/courses/
+
+![Postman Test Results](screenshots/postman-results.png)
