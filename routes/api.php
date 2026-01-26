@@ -17,7 +17,7 @@ Route::post('/login', [UserController::class, 'login']);
 
 // --- SECCIÓN PROTEGIDA (Middlewares) ---
 
-//Route::middleware(['auth:sanctum'])->group(function () {
+Route::middleware(['auth:sanctum'])->group(function () {
     
     // Carreras (Degrees)
     Route::post('/degrees', [DegreeController::class, 'newDegree']);
@@ -31,4 +31,4 @@ Route::post('/login', [UserController::class, 'login']);
     Route::delete('/courses/{id}', [CourseController::class, 'deleteCourse']);
 
     Route::post('/logout', [UserController::class, 'logout']);
-//});
+});

@@ -12,16 +12,26 @@ class UserController extends Controller
 
     public function login(Request $request) {
 
-        $credentials = $request->validate([
+        $request->validate([
             'nombre_usuario' => 'required',
             'password' => 'required',
         ]);
 
 
-        if (Auth::attempt($credentials)) {
-            $request->session()->regenerate();
-            return redirect()->intended('home');
+        $user = User::where('nombre_usuario', $request->nombre_usuario)->first();
+
+        if(!$user || !Hash::check($request->password, $user->password)){
+            return response()->json(['message' => 'Credenciales incorrectas'], 401);
         }
+
+        $token = $user->createToken('auth_token')->plainTextToken;
+
+        return response()->json([
+            'message' => 'Login exitoso',
+            'access_token' => $token,
+            'token_type' => 'Bearer',  
+        ], 200);
+
     }
 
     public function register(Request $request) {
