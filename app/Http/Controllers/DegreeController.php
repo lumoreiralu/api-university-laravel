@@ -23,7 +23,7 @@ class DegreeController extends Controller
     {
         $degree = DegreeModel::with('materias')->findOrFail($id);
         if(!$degree){
-            return response()->json(['message'=>'Carrera no encontrada'], 404);
+            return response()->json(['message'=>'Degree not found'], 404);
         }
         return response()->json($degree);
     }
@@ -33,7 +33,7 @@ class DegreeController extends Controller
     {
         $degree = DegreeModel::find($id);
         if(!$degree){
-            return response()->json(['message' => 'Carrera no encontrada'], 404);
+            return response()->json(['message' => 'Degree not found'], 404);
         }
         $request->validate([
             'nombre_carrera' => 'required',
@@ -42,17 +42,17 @@ class DegreeController extends Controller
 
         $degree->update($request->all());
 
-        return response()->json(['message' => 'Carrera actualizada con exito', 'data' => $degree], 200);
+        return response()->json(['message' => 'Degree updated successfully', 'data' => $degree], 200);
     }
 
     public function deleteDegree($id)
     {
         $degree = DegreeModel::find($id);
         if(!$degree){
-            return response()->json(['message'=>'Carrera no encontrada'], 404);
+            return response()->json(['message'=>'Degree not found'], 404);
         }
         $degree->delete();
-        return response()->json(['message'=>'Carrera eliminada'], 200);
+        return response()->json(['message'=>'Degree deleted successfully'], 200);
     }
 
 

@@ -54,3 +54,5 @@ php artisan serve
 e.g GET /api/courses/
 
 ![Postman Test Results](screenshots/postman-results.png)
+
+API Testing & Documentation" This screenshot demonstrates a successful GET request to the /api/courses endpoint. The response returns a JSON object containing all available courses, including nested relationship data from the 'Degrees' table, ensuring data integrity and efficient backend communication.

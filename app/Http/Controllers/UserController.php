@@ -21,7 +21,7 @@ class UserController extends Controller
         $user = User::where('nombre_usuario', $request->nombre_usuario)->first();
 
         if(!$user || !Hash::check($request->password, $user->password)){
-            return response()->json(['message' => 'Credenciales incorrectas'], 401);
+            return response()->json(['message' => 'Incorrect data'], 401);
         }
 
         $token = $user->createToken('auth_token')->plainTextToken;
@@ -49,7 +49,7 @@ class UserController extends Controller
 
         Auth::login($user);
 
-        return response()->json(['message'=>'¡Cuenta creada con éxito!'],200);
+        return response()->json(['message'=>'¡User created successfully!'],200);
     }
 
     public function logout(Request $request) {

@@ -37,7 +37,7 @@ class CourseController extends Controller
     public function deleteCourse($id) {
         $course = CourseModel::find($id);
         if(!$course){
-            return response()->json(['message' => 'Curso no encontrado'], 404);
+            return response()->json(['message' => 'Course not found'], 404);
         }
         $course->delete();
         return response()->json(['message' => 'Course deleted successfully' ], 200);
@@ -47,7 +47,7 @@ class CourseController extends Controller
     public function updateCourse(Request $request, $id) {
         $course = CourseModel::find($id);
         if(!$course){
-            return response()->json(['message' => 'Curso no encontrado'], 404);
+            return response()->json(['message' => 'Course not found'], 404);
         }
         $request->validate([
             'nombre_materia' => 'string|max:255',
@@ -56,6 +56,6 @@ class CourseController extends Controller
         ]);
         $course->update($request->all());
 
-        return response()->json(['message' => 'Curso actualizado con exito', 'data' => $course], 200);
+        return response()->json(['message' => 'Course updated successfully', 'data' => $course], 200);
     }
 }
